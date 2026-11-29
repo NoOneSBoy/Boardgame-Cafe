@@ -1,0 +1,215 @@
+@theme {
+    --font-poppins: 'Poppins', sans-serif;
+    --font-tech: 'Quantico', 'Poppins', sans-serif;
+
+    --color-nexus-navy: #252b69;
+    --color-nexus-navy-dark: #1c2152;
+    --color-nexus-indigo: #4b44f6;
+    --color-nexus-indigo-dark: #3b34dc;
+    --color-nexus-bg: #f5f7fc;
+    --color-nexus-ice: #eef2ff;
+    --color-nexus-border: #e2e8f5;
+    --color-nexus-ink: #1e255e;
+    --color-nexus-muted: #55607a;
+    --color-nexus-wood: #a97149;
+    --color-nexus-wood-dark: #8e5c39;
+    --color-nexus-ok: #254edb;
+    --color-nexus-bad: #b91c1c;
+    --color-nexus-paybox: #e6ebfa;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-nexus-bg text-slate-900 min-h-screen flex flex-col font-poppins antialiased;
+    }
+}
+
+@layer components {
+    .hero {
+        @apply relative h-[360px] sm:h-[460px] lg:h-[560px] overflow-hidden;
+    }
+
+    .hero-img {
+        @apply absolute inset-0 w-full h-full object-cover;
+    }
+
+    .hero-overlay {
+        @apply absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/60;
+    }
+
+    .topbar {
+        @apply absolute top-0 inset-x-0 z-20 w-full h-[72px] flex items-center justify-between px-5 sm:px-10;
+    }
+
+    .logo {
+        @apply inline-flex items-center gap-3 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .logo-icon {
+        @apply h-11 w-11 object-contain block shrink-0 drop-shadow;
+    }
+
+    .logo-text {
+        @apply text-xl font-bold leading-none tracking-tight text-white drop-shadow;
+    }
+
+    .topbar-menu {
+        @apply flex items-center gap-4 sm:gap-6 text-white;
+    }
+
+    .admin-link {
+        @apply text-xs font-medium border border-white/75 rounded-full px-3.5 py-1.5 hover:bg-white/20 transition;
+    }
+
+    .logout-link {
+        @apply flex items-center gap-1.5 text-xs font-medium border border-white/75 rounded-full px-3.5 py-1.5 hover:bg-white/20 transition;
+    }
+
+    .icon-link {
+        @apply hover:opacity-80 transition;
+    }
+
+    .icon {
+        @apply w-6 h-6 sm:w-7 sm:h-7;
+    }
+
+    .hero-content {
+        @apply relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pt-6;
+    }
+
+    .hero-title {
+        @apply text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-wide text-white/90 drop-shadow-md;
+    }
+
+    .hero-subtitle {
+        @apply mt-2 text-lg sm:text-3xl lg:text-4xl font-bold leading-tight text-white/95 drop-shadow;
+    }
+
+    .hero-button {
+        @apply mt-6 bg-nexus-wood hover:bg-nexus-wood-dark text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-full px-7 py-2.5 shadow-md transition;
+    }
+
+    .content {
+        @apply flex-1 w-full max-w-6xl mx-auto px-6 py-14 lg:py-20 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-10 lg:gap-12 md:items-start;
+    }
+
+    .filter-panel {
+        @apply bg-white rounded-2xl border border-nexus-border shadow-sm p-6;
+    }
+
+    .filter-title {
+        @apply text-2xl font-medium tracking-wide text-slate-900 mb-5;
+    }
+
+    .filter-list {
+        @apply space-y-5;
+    }
+
+    .filter-label {
+        @apply block text-xs font-medium text-slate-600 mb-1.5;
+    }
+
+    .filter-select {
+        @apply w-full bg-nexus-bg border border-slate-300 rounded-lg text-xs font-medium text-slate-800 px-3 py-2.5 focus:outline-none focus:border-nexus-indigo focus:ring-2 focus:ring-nexus-indigo/20 transition cursor-pointer;
+    }
+
+    .empty-message {
+        @apply bg-white border border-nexus-border rounded-2xl p-8 text-center text-sm text-nexus-muted shadow-sm;
+    }
+
+    .card-grid {
+        @apply grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8;
+    }
+
+    .card {
+        @apply bg-white rounded-xl border border-nexus-border shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col;
+    }
+
+    .card-img {
+        @apply w-full aspect-[16/9] object-cover bg-slate-200;
+    }
+
+    .card-body {
+        @apply px-4 pt-3 pb-4 flex flex-col flex-1;
+    }
+
+    .card-head {
+        @apply font-tech flex items-baseline justify-between gap-2 text-slate-900;
+    }
+
+    .card-name {
+        @apply text-base font-medium;
+    }
+
+    .card-capacity {
+        @apply text-base font-bold;
+    }
+
+    .card-meta {
+        @apply font-tech text-xs mt-1 text-nexus-muted;
+    }
+
+    .status-ok {
+        @apply text-nexus-ok font-semibold;
+    }
+
+    .status-bad {
+        @apply text-nexus-bad font-semibold;
+    }
+
+    .card-foot {
+        @apply flex items-center justify-between mt-5 pt-1;
+    }
+
+    .card-price {
+        @apply text-lg font-medium text-slate-800;
+    }
+
+    .btn-view {
+        @apply bg-nexus-indigo hover:bg-nexus-indigo-dark text-white text-sm font-medium rounded-full px-7 py-1.5 shadow-xs transition;
+    }
+
+    .btn-view-off {
+        @apply bg-nexus-indigo/45 text-white text-sm font-medium rounded-full px-7 py-1.5 cursor-not-allowed;
+    }
+
+    .footer {
+        @apply bg-nexus-navy text-white text-xs;
+    }
+
+    .footer-inner {
+        @apply max-w-6xl mx-auto px-6 lg:px-8 py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6;
+    }
+
+    .footer-links {
+        @apply flex gap-10 sm:gap-14;
+    }
+
+    .footer-col {
+        @apply space-y-1.5 text-white/90;
+    }
+
+    .pay-box {
+        @apply bg-nexus-paybox text-nexus-ink rounded-2xl p-3.5 w-full sm:w-80 shadow-xs;
+    }
+
+    .pay-title {
+        @apply text-xs font-medium text-nexus-ink mb-2;
+    }
+
+    .pay-grid {
+        @apply grid grid-cols-3 sm:grid-cols-4 gap-x-3 gap-y-2;
+    }
+
+    .pay-item {
+        @apply flex items-center justify-center h-7 text-[10px] font-semibold text-center text-nexus-ink;
+    }
+
+    .pay-logo {
+        @apply max-h-6 max-w-full object-contain;
+    }
+}

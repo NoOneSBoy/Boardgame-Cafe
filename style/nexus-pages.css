@@ -1,0 +1,322 @@
+@theme {
+    --font-poppins: 'Poppins', 'Inter', sans-serif;
+
+    --color-nexus-navy: #252b69;
+    --color-nexus-navy-dark: #1c2152;
+    --color-nexus-indigo: #4b44f6;
+    --color-nexus-indigo-dark: #3b34dc;
+    --color-nexus-bg: #f5f7fc;
+    --color-nexus-ice: #eef2ff;
+    --color-nexus-border: #e2e8f5;
+    --color-nexus-ink: #1e255e;
+    --color-nexus-muted: #55607a;
+    --color-nexus-wood-frame: #5c4438;
+    --color-nexus-gold: #ffbc02;
+    --color-nexus-gold-ring: #f59e0b;
+    --color-nexus-ok: #254edb;
+    --color-nexus-bad: #b91c1c;
+}
+
+@layer base {
+    body {
+        @apply bg-nexus-bg text-slate-900 min-h-screen flex flex-col font-poppins antialiased;
+    }
+}
+
+@layer components {
+    /* Shared NEXUS Navbar & Footer for detail, booking, success pages */
+    .nx-bar {
+        @apply bg-nexus-navy text-white shadow-sm;
+    }
+
+    .nx-bar-inner {
+        @apply w-full px-5 sm:px-10 h-[72px] flex items-center justify-between gap-4;
+    }
+
+    .nx-brand {
+        @apply inline-flex items-center gap-3 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .nx-brand-logo {
+        @apply h-11 w-11 object-contain block shrink-0;
+    }
+
+    .nx-brand-name {
+        @apply text-xl font-bold leading-none tracking-tight text-white;
+    }
+
+    .nx-nav {
+        @apply flex items-center gap-4 sm:gap-6 text-white;
+    }
+
+    .nx-icon-link {
+        @apply hover:opacity-80 transition rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .nx-nav-icon {
+        @apply w-6 h-6 sm:w-7 sm:h-7;
+    }
+
+    .nx-pill {
+        @apply inline-flex items-center gap-1.5 text-xs font-medium border border-white/75 rounded-full px-3.5 py-1.5 hover:bg-white/20 transition;
+    }
+
+    .nx-footer {
+        @apply bg-nexus-navy text-white/95 text-center text-xs px-4 py-4 mt-auto;
+    }
+
+    .nx-back {
+        @apply inline-flex items-center gap-1.5 text-xs font-semibold text-nexus-indigo hover:text-nexus-navy transition;
+    }
+
+    /* Table Detail Page (04_book_detail.png) */
+    .dt-wrap {
+        @apply max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10;
+    }
+
+    .dt-top {
+        @apply flex flex-wrap items-center justify-between gap-4 mb-6;
+    }
+
+    .dt-badge {
+        @apply inline-block bg-nexus-ice text-nexus-navy text-xs sm:text-sm font-bold tracking-wider uppercase rounded-full px-7 py-2.5 border border-nexus-border;
+    }
+
+    .dt-layout {
+        @apply grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start;
+    }
+
+    .dt-left {
+        @apply lg:col-span-6 flex flex-col items-center;
+    }
+
+    .dt-photo-frame {
+        @apply w-full rounded-[28px] border-[7px] border-nexus-wood-frame overflow-hidden shadow-md bg-slate-200;
+    }
+
+    .dt-photo {
+        @apply w-full h-64 sm:h-72 object-cover block;
+    }
+
+    .dt-divider {
+        @apply w-full h-[2px] bg-slate-800/80 my-6;
+    }
+
+    .dt-book-btn {
+        @apply inline-flex items-center justify-center min-w-[240px] bg-nexus-navy hover:bg-nexus-indigo text-white text-xl font-semibold rounded-full px-12 py-3.5 shadow-md transition;
+    }
+
+    .dt-games-box {
+        @apply w-full bg-white rounded-2xl border border-nexus-border shadow-sm p-5 mt-6;
+    }
+
+    .dt-games-grid {
+        @apply grid grid-cols-2 sm:grid-cols-4 gap-3.5;
+    }
+
+    .dt-game-item {
+        @apply flex flex-col;
+    }
+
+    .dt-game-img {
+        @apply w-full aspect-square object-cover rounded-lg bg-slate-100 border border-nexus-border;
+    }
+
+    .dt-game-title {
+        @apply text-xs font-semibold text-slate-900 mt-1.5 leading-snug;
+    }
+
+    .dt-right {
+        @apply lg:col-span-6 flex flex-col gap-7;
+    }
+
+    .dt-card {
+        @apply bg-white rounded-2xl border border-slate-400/70 shadow-xs p-7 sm:p-8;
+    }
+
+    .dt-card-title {
+        @apply text-xl font-bold text-slate-900 mb-3;
+    }
+
+    .dt-info-list {
+        @apply space-y-2 text-base font-medium text-slate-800;
+    }
+
+    .dt-info-row {
+        @apply flex items-center justify-between gap-4 border-b border-nexus-border/70 pb-2 last:border-b-0 last:pb-0;
+    }
+
+    .dt-info-label {
+        @apply text-sm text-nexus-muted font-medium;
+    }
+
+    .dt-info-val {
+        @apply text-sm sm:text-base font-semibold text-slate-900;
+    }
+
+    .dt-sched-heading {
+        @apply text-base sm:text-lg font-bold tracking-wide uppercase text-slate-900 mb-4;
+    }
+
+    .dt-sched-item {
+        @apply py-2.5 text-sm sm:text-base font-medium text-slate-800 border-b border-nexus-border last:border-b-0;
+    }
+
+    .dt-sched-empty {
+        @apply text-sm text-nexus-muted;
+    }
+
+    /* Booking Form Page (05_booking_form.png) */
+    .bk-wrap {
+        @apply max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10;
+    }
+
+    .bk-alert {
+        @apply rounded-xl border border-red-300 bg-red-50 text-red-700 px-4 py-3 mt-4 text-sm font-medium;
+    }
+
+    .bk-layout {
+        @apply grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-4 items-start;
+    }
+
+    .bk-left {
+        @apply lg:col-span-8;
+    }
+
+    .bk-heading {
+        @apply text-2xl sm:text-3xl font-bold text-nexus-navy;
+    }
+
+    .bk-filter-bar {
+        @apply bg-white rounded-2xl border border-nexus-border shadow-sm p-5 mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end;
+    }
+
+    .bk-filter-label {
+        @apply block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5;
+    }
+
+    .bk-select {
+        @apply w-full bg-white border border-slate-800/70 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-nexus-indigo focus:ring-2 focus:ring-nexus-indigo/20 cursor-pointer;
+    }
+
+    .bk-reset-btn {
+        @apply w-full bg-nexus-ice border border-nexus-navy text-nexus-navy font-semibold uppercase tracking-wide text-sm rounded-lg px-4 py-2 hover:bg-nexus-navy hover:text-white transition cursor-pointer;
+    }
+
+    .bk-count {
+        @apply text-xs font-medium text-nexus-muted mt-4;
+    }
+
+    .bk-empty {
+        @apply bg-white border border-nexus-border rounded-xl p-6 mt-4 text-center text-sm text-nexus-muted;
+    }
+
+    .bk-grid {
+        @apply grid grid-cols-2 sm:grid-cols-3 gap-5 mt-4;
+    }
+
+    .bk-game-card {
+        @apply relative bg-white rounded-2xl border-2 border-nexus-border shadow-sm hover:shadow-md hover:border-nexus-indigo/40 p-3 flex flex-col cursor-pointer transition;
+    }
+
+    .bk-game-card:has(input[type="checkbox"]:checked) {
+        @apply border-nexus-indigo ring-2 ring-nexus-indigo/20 bg-nexus-ice/30;
+    }
+
+    .bk-game-thumb-wrap {
+        @apply relative w-full;
+    }
+
+    .bk-game-img {
+        @apply w-full aspect-[4/3] object-cover rounded-xl bg-slate-200;
+    }
+
+    .bk-game-check {
+        @apply absolute top-2 right-2 w-6 h-6 rounded-md accent-nexus-indigo bg-white border-2 border-nexus-navy shadow-sm cursor-pointer;
+    }
+
+    .bk-game-title {
+        @apply mt-2.5 text-sm font-bold text-slate-900 leading-snug;
+    }
+
+    .bk-game-meta {
+        @apply mt-0.5 text-[11px] text-nexus-muted;
+    }
+
+    .bk-game-price {
+        @apply mt-auto pt-2 text-sm font-bold text-slate-900;
+    }
+
+    .bk-right {
+        @apply lg:col-span-4 bg-white lg:bg-transparent rounded-2xl lg:rounded-none border border-nexus-border lg:border-0 p-6 lg:p-0 shadow-sm lg:shadow-none;
+    }
+
+    .bk-table-title {
+        @apply text-2xl sm:text-3xl font-extrabold text-slate-900;
+    }
+
+    .bk-table-meta {
+        @apply mt-2 text-sm text-nexus-muted leading-relaxed;
+    }
+
+    .bk-field-label {
+        @apply block mt-4 text-xs font-semibold text-slate-700 mb-1.5;
+    }
+
+    .bk-input {
+        @apply w-full bg-nexus-ice/70 border border-slate-500 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:border-nexus-indigo focus:ring-2 focus:ring-nexus-indigo/25 transition;
+    }
+
+    .bk-submit {
+        @apply w-full rounded-full bg-nexus-indigo hover:bg-nexus-indigo-dark text-white text-base font-bold py-3.5 mt-7 shadow-md cursor-pointer transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nexus-navy;
+    }
+
+    /* Payment Success Page (08_payment_success_fixed.png) */
+    .sc-wrap {
+        @apply flex-1 flex flex-col items-center justify-center px-5 py-12 sm:py-16 text-center;
+    }
+
+    .sc-badge {
+        @apply w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-nexus-gold shadow-lg flex items-center justify-center ring-[14px] ring-nexus-gold/30;
+    }
+
+    .sc-badge-inner {
+        @apply w-32 h-32 sm:w-36 sm:h-36 rounded-full border-[6px] border-nexus-gold-ring/45 flex items-center justify-center;
+    }
+
+    .sc-check-icon {
+        @apply w-20 h-20 text-slate-900;
+    }
+
+    .sc-title {
+        @apply mt-8 text-2xl sm:text-3xl font-bold text-nexus-navy;
+    }
+
+    .sc-card {
+        @apply mt-7 w-full max-w-xl bg-white rounded-2xl border border-nexus-border shadow-sm px-6 sm:px-10 py-8;
+    }
+
+    .sc-total-label {
+        @apply text-xs sm:text-sm text-nexus-muted;
+    }
+
+    .sc-total-amount {
+        @apply mt-1.5 text-3xl sm:text-4xl font-extrabold text-nexus-navy;
+    }
+
+    .sc-detail-box {
+        @apply mt-6 rounded-xl bg-nexus-ice/75 border border-nexus-border px-5 py-4 text-left;
+    }
+
+    .sc-detail-title {
+        @apply text-sm font-bold text-slate-900;
+    }
+
+    .sc-detail-sub {
+        @apply mt-1 text-xs text-nexus-muted;
+    }
+
+    .sc-btn {
+        @apply mt-7 inline-flex items-center justify-center w-full sm:w-auto min-w-[260px] rounded-full bg-nexus-indigo hover:bg-nexus-indigo-dark text-white text-sm font-semibold px-8 py-3.5 shadow-md transition;
+    }
+}

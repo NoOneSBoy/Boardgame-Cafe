@@ -1,0 +1,210 @@
+@theme {
+    --font-poppins: 'Poppins', sans-serif;
+
+    --color-nexus-navy: #252b69;
+    --color-nexus-navy-dark: #1c2152;
+    --color-nexus-indigo: #4b44f6;
+    --color-nexus-indigo-dark: #3b34dc;
+    --color-nexus-bg: #f5f7fc;
+    --color-nexus-ice: #eef2ff;
+    --color-nexus-border: #e2e8f5;
+    --color-nexus-ink: #1e255e;
+    --color-nexus-muted: #55607a;
+    --color-pay-idle: #e2e8f0;
+}
+
+@layer base {
+    body {
+        @apply bg-nexus-bg text-slate-900 min-h-screen flex flex-col font-poppins antialiased;
+    }
+}
+
+@layer components {
+    .pay-bar {
+        @apply bg-nexus-navy text-white shadow-sm;
+    }
+
+    .pay-bar-inner {
+        @apply w-full px-5 sm:px-10 h-[72px] flex items-center justify-between gap-4;
+    }
+
+    .pay-brand {
+        @apply inline-flex items-center gap-3 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .pay-brand-logo {
+        @apply h-11 w-11 object-contain block shrink-0;
+    }
+
+    .pay-brand-name {
+        @apply text-xl font-bold leading-none tracking-tight text-white;
+    }
+
+    .pay-nav {
+        @apply flex items-center gap-4 sm:gap-6 text-white;
+    }
+
+    .pay-nav a {
+        @apply rounded hover:opacity-80 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .pay-pill {
+        @apply inline-flex items-center gap-1.5 text-xs font-medium border border-white/75 rounded-full px-3.5 py-1.5 hover:bg-white/20 hover:opacity-100 transition;
+    }
+
+    .pay-icon {
+        @apply w-6 h-6 sm:w-7 sm:h-7;
+    }
+
+    .pay-main {
+        @apply flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12;
+    }
+
+    .pay-alert {
+        @apply mb-6 rounded-xl border px-4 py-3 text-sm font-medium;
+    }
+
+    .pay-alert-ok {
+        @apply border-nexus-indigo/30 text-nexus-navy bg-nexus-ice;
+    }
+
+    .pay-alert-err {
+        @apply border-red-300 text-red-700 bg-red-50;
+    }
+
+    .pay-layout {
+        @apply grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start;
+    }
+
+    .pay-card {
+        @apply bg-white rounded-2xl border border-nexus-border shadow-sm self-start w-full overflow-hidden;
+    }
+
+    .pay-card-head {
+        @apply px-7 pt-6 pb-5;
+    }
+
+    .pay-card-title {
+        @apply text-xl font-bold text-slate-900;
+    }
+
+    .pay-card-meta {
+        @apply mt-1.5 text-xs text-nexus-muted;
+    }
+
+    .pay-section {
+        @apply border-t border-slate-300 px-7 py-5;
+    }
+
+    .pay-label {
+        @apply text-xs font-medium text-nexus-muted;
+    }
+
+    .pay-item {
+        @apply mt-4 flex items-center gap-4;
+    }
+
+    .pay-thumb-table {
+        @apply w-24 h-16 shrink-0 object-cover rounded-lg border border-nexus-border bg-slate-100;
+    }
+
+    .pay-thumb-game {
+        @apply w-16 h-16 shrink-0 object-cover rounded-lg border border-nexus-border bg-slate-100;
+    }
+
+    .pay-item-info {
+        @apply flex-1 min-w-0;
+    }
+
+    .pay-item-name {
+        @apply text-sm font-semibold text-slate-900;
+    }
+
+    .pay-item-sub {
+        @apply mt-0.5 text-xs text-nexus-muted;
+    }
+
+    .pay-item-price {
+        @apply text-sm font-medium text-slate-900 whitespace-nowrap text-right;
+    }
+
+    .pay-item-price small {
+        @apply block text-[11px] font-normal text-nexus-muted;
+    }
+
+    .pay-empty {
+        @apply mt-3 text-xs text-nexus-muted;
+    }
+
+    .pay-subtotal {
+        @apply flex items-center justify-between gap-4 text-base font-bold text-slate-900;
+    }
+
+    .pay-side {
+        @apply flex flex-col gap-7;
+    }
+
+    .pay-methods-heading {
+        @apply text-xl font-bold text-slate-900 mb-1;
+    }
+
+    .pay-methods {
+        @apply bg-white rounded-2xl border border-nexus-border shadow-sm p-6 sm:p-7 flex flex-col gap-6;
+    }
+
+    .pay-methods-title {
+        @apply text-xl font-bold text-slate-900;
+    }
+
+    .pay-group {
+        @apply min-w-0;
+    }
+
+    .pay-group-title {
+        @apply w-full mb-3 pb-2 border-b border-nexus-border text-xs font-semibold text-nexus-muted;
+    }
+
+    .pay-method-grid {
+        @apply grid grid-cols-2 sm:grid-cols-3 gap-3;
+    }
+
+    .pay-method {
+        @apply flex items-center gap-2.5 h-12 px-3 rounded-xl bg-nexus-bg/60 border-2 border-transparent cursor-pointer hover:bg-nexus-ice/70 transition;
+    }
+
+    .pay-method:has(.pay-method-input:checked) {
+        @apply bg-nexus-ice border-nexus-indigo;
+    }
+
+    .pay-method:has(.pay-method-input:focus-visible) {
+        @apply outline-2 outline-offset-2 outline-nexus-indigo;
+    }
+
+    .pay-method-input {
+        @apply sr-only;
+    }
+
+    .pay-dot {
+        @apply w-4 h-4 shrink-0 rounded-full bg-pay-idle border border-slate-300 transition;
+    }
+
+    .pay-method-input:checked + .pay-dot {
+        @apply bg-slate-900 border-slate-900;
+    }
+
+    .pay-logo {
+        @apply h-5 w-16 sm:w-20 min-w-0 object-contain object-left;
+    }
+
+    .pay-logo-text {
+        @apply text-xs font-semibold text-slate-800 leading-tight;
+    }
+
+    .pay-submit {
+        @apply w-full rounded-full bg-nexus-indigo py-3.5 text-xl font-semibold text-white shadow-md cursor-pointer hover:bg-nexus-indigo-dark transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nexus-navy;
+    }
+
+    .pay-footer {
+        @apply bg-nexus-navy text-white/95 text-center text-xs px-4 py-4;
+    }
+}

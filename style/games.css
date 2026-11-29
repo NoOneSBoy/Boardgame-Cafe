@@ -1,0 +1,174 @@
+@theme {
+    --font-poppins: 'Poppins', sans-serif;
+
+    --color-nexus-navy: #252b69;
+    --color-nexus-navy-dark: #1c2152;
+    --color-nexus-indigo: #4b44f6;
+    --color-nexus-indigo-dark: #3b34dc;
+    --color-nexus-bg: #f5f7fc;
+    --color-nexus-ice: #eef2ff;
+    --color-nexus-border: #e2e8f5;
+    --color-nexus-ink: #1e255e;
+    --color-nexus-muted: #55607a;
+    --color-nexus-search: #8b7365;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-nexus-bg text-slate-900 min-h-screen flex flex-col font-poppins antialiased;
+    }
+}
+
+@layer components {
+    .gm-bar {
+        @apply bg-nexus-navy text-white shadow-sm;
+    }
+
+    .gm-bar-inner {
+        @apply w-full px-5 sm:px-10 h-[72px] flex items-center justify-between gap-4;
+    }
+
+    .gm-brand {
+        @apply inline-flex items-center gap-3 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .gm-brand-tile {
+        @apply inline-flex items-center shrink-0;
+    }
+
+    .gm-brand-logo {
+        @apply h-11 w-11 object-contain block shrink-0;
+    }
+
+    .gm-brand-name {
+        @apply text-xl font-bold leading-none tracking-tight text-white;
+    }
+
+    .gm-nav {
+        @apply flex items-center gap-6 sm:gap-9 text-xs sm:text-sm font-semibold;
+    }
+
+    .gm-nav a {
+        @apply py-1 border-b-2 border-transparent text-white/90 hover:text-white hover:border-white/70 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .gm-nav a[aria-current="page"] {
+        @apply border-white text-white;
+    }
+
+    .gm-user {
+        @apply flex items-center gap-4 sm:gap-6 text-white;
+    }
+
+    .gm-pill {
+        @apply inline-flex items-center gap-1.5 text-xs font-medium border border-white/75 rounded-full px-3.5 py-1.5 hover:bg-white/20 transition;
+    }
+
+    .gm-icon-link {
+        @apply hover:opacity-80 transition rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+
+    .gm-icon {
+        @apply w-6 h-6 sm:w-7 sm:h-7;
+    }
+
+    .gm-main {
+        @apply flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-20;
+    }
+
+    .gm-title {
+        @apply text-center;
+    }
+
+    .gm-title h1 {
+        @apply inline-block border-b-2 border-nexus-indigo pb-1.5 text-2xl sm:text-4xl font-semibold text-nexus-indigo tracking-tight;
+    }
+
+    .gm-title p {
+        @apply mt-5 mx-auto max-w-xl text-sm sm:text-[15px] leading-relaxed text-nexus-indigo/90 font-medium;
+    }
+
+    .gm-search {
+        @apply relative mt-9 max-w-3xl mx-auto;
+    }
+
+    .gm-search-icon {
+        @apply absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-nexus-search pointer-events-none;
+    }
+
+    .gm-search-input {
+        @apply w-full rounded-full border border-nexus-search/70 bg-white pl-11 pr-5 py-2.5 text-sm text-slate-900 placeholder:text-nexus-search/80 shadow-xs focus:outline-none focus:border-nexus-indigo focus:ring-2 focus:ring-nexus-indigo/25 transition;
+    }
+
+    .gm-filter {
+        @apply mt-9 bg-white rounded-2xl border border-nexus-border shadow-sm px-6 py-5 flex flex-wrap items-end gap-x-8 gap-y-4;
+    }
+
+    .gm-filter-title {
+        @apply text-lg font-bold tracking-wide text-nexus-ink mr-auto sm:mr-6 self-center;
+    }
+
+    .gm-field {
+        @apply flex flex-col gap-1.5;
+    }
+
+    .gm-field label {
+        @apply text-xs font-semibold uppercase tracking-wide text-slate-600;
+    }
+
+    .gm-select {
+        @apply w-44 bg-nexus-bg border border-slate-300 rounded-lg text-xs font-medium text-slate-800 px-3 py-2 cursor-pointer focus:outline-none focus:border-nexus-indigo focus:ring-2 focus:ring-nexus-indigo/20 transition;
+    }
+
+    .gm-reset {
+        @apply inline-flex items-center justify-center bg-nexus-ice border border-nexus-navy text-nexus-navy rounded-lg px-6 py-2 text-xs font-bold tracking-wide uppercase hover:bg-nexus-navy hover:text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nexus-indigo sm:ml-auto;
+    }
+
+    .gm-count {
+        @apply mt-8 text-xs font-medium text-nexus-muted;
+    }
+
+    .gm-grid {
+        @apply mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+    }
+
+    .gm-card {
+        @apply bg-white rounded-xl border border-nexus-border shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col;
+    }
+
+    .gm-card-img {
+        @apply w-full aspect-[16/10] object-cover bg-slate-200;
+    }
+
+    .gm-card-body {
+        @apply flex flex-1 flex-col px-4 pt-3 pb-4;
+    }
+
+    .gm-card-title {
+        @apply text-[15px] font-semibold text-slate-900;
+    }
+
+    .gm-card-desc {
+        @apply mt-1 text-xs text-nexus-muted line-clamp-2;
+    }
+
+    .gm-card-price {
+        @apply mt-auto pt-3 text-sm font-semibold text-nexus-ink;
+    }
+
+    .gm-empty {
+        @apply mt-6 bg-white border border-nexus-border rounded-2xl p-10 text-center text-sm text-nexus-muted shadow-sm;
+    }
+
+    .gm-empty a {
+        @apply mt-3 inline-block font-semibold underline text-nexus-indigo hover:text-nexus-navy;
+    }
+
+    .gm-footer {
+        @apply bg-nexus-navy text-white/95 text-center text-xs px-4 py-4;
+    }
+}
